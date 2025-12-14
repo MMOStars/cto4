@@ -1,0 +1,152 @@
+import { Game } from "@/types/game";
+
+export const games: Game[] = [
+  {
+    id: "cyber-legends",
+    title: "Cyber Legends",
+    description: "Enter a futuristic world where technology meets mythology. Battle through neon-lit cities and ancient temples in this action-packed adventure.",
+    category: "action",
+    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=600&fit=crop",
+    rating: 4.8,
+    players: "1-4",
+    releaseYear: 2024,
+    featured: true,
+    tags: ["multiplayer", "sci-fi", "combat"],
+  },
+  {
+    id: "mystic-realm",
+    title: "Mystic Realm",
+    description: "Explore vast magical kingdoms filled with mythical creatures, ancient spells, and epic quests in this immersive fantasy RPG.",
+    category: "rpg",
+    image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?w=800&h=600&fit=crop",
+    rating: 4.9,
+    players: "1",
+    releaseYear: 2023,
+    featured: true,
+    tags: ["fantasy", "magic", "open-world"],
+  },
+  {
+    id: "speed-rush",
+    title: "Speed Rush",
+    description: "Feel the adrenaline in the most intense racing experience. Customize your ride and dominate the streets in stunning locations worldwide.",
+    category: "racing",
+    image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&h=600&fit=crop",
+    rating: 4.7,
+    players: "1-8",
+    releaseYear: 2024,
+    featured: true,
+    tags: ["racing", "cars", "competitive"],
+  },
+  {
+    id: "puzzle-master",
+    title: "Puzzle Master",
+    description: "Challenge your mind with hundreds of brain-teasing puzzles. From logic to patterns, test your skills in this addictive puzzle collection.",
+    category: "puzzle",
+    image: "https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=800&h=600&fit=crop",
+    rating: 4.5,
+    players: "1",
+    releaseYear: 2023,
+    tags: ["brain-teaser", "logic", "casual"],
+  },
+  {
+    id: "galactic-warfare",
+    title: "Galactic Warfare",
+    description: "Command your fleet in epic space battles. Strategic gameplay meets stunning visuals in this sci-fi strategy masterpiece.",
+    category: "strategy",
+    image: "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&h=600&fit=crop",
+    rating: 4.6,
+    players: "1-6",
+    releaseYear: 2024,
+    tags: ["space", "tactical", "multiplayer"],
+  },
+  {
+    id: "adventure-island",
+    title: "Adventure Island",
+    description: "Discover hidden treasures on a mysterious island. Solve puzzles, overcome obstacles, and uncover ancient secrets.",
+    category: "adventure",
+    image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&h=600&fit=crop",
+    rating: 4.4,
+    players: "1-2",
+    releaseYear: 2023,
+    tags: ["exploration", "treasure", "co-op"],
+  },
+  {
+    id: "soccer-champions",
+    title: "Soccer Champions",
+    description: "Experience the beautiful game like never before. Realistic gameplay, authentic teams, and thrilling matches await.",
+    category: "sports",
+    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&h=600&fit=crop",
+    rating: 4.7,
+    players: "1-4",
+    releaseYear: 2024,
+    tags: ["soccer", "sports", "competitive"],
+  },
+  {
+    id: "city-builder",
+    title: "City Builder",
+    description: "Create and manage your dream metropolis. Balance resources, keep citizens happy, and build the ultimate city.",
+    category: "simulation",
+    image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800&h=600&fit=crop",
+    rating: 4.8,
+    players: "1",
+    releaseYear: 2023,
+    tags: ["management", "building", "sandbox"],
+  },
+  {
+    id: "ninja-strike",
+    title: "Ninja Strike",
+    description: "Master the art of stealth and combat as a legendary ninja. Fast-paced action with fluid movement and precise strikes.",
+    category: "action",
+    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=600&fit=crop",
+    rating: 4.6,
+    players: "1",
+    releaseYear: 2024,
+    tags: ["stealth", "ninja", "combat"],
+  },
+  {
+    id: "fantasy-quest",
+    title: "Fantasy Quest",
+    description: "Embark on an epic journey through enchanted lands. Form alliances, battle monsters, and become a legendary hero.",
+    category: "rpg",
+    image: "https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=800&h=600&fit=crop",
+    rating: 4.5,
+    players: "1",
+    releaseYear: 2023,
+    tags: ["fantasy", "adventure", "quests"],
+  },
+  {
+    id: "drift-masters",
+    title: "Drift Masters",
+    description: "Perfect the art of drifting on challenging tracks. Customize your car and compete in intense drift competitions.",
+    category: "racing",
+    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&h=600&fit=crop",
+    rating: 4.4,
+    players: "1-4",
+    releaseYear: 2024,
+    tags: ["drifting", "cars", "arcade"],
+  },
+  {
+    id: "war-tactics",
+    title: "War Tactics",
+    description: "Lead your army to victory in turn-based tactical combat. Every decision matters in this strategic war game.",
+    category: "strategy",
+    image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&h=600&fit=crop",
+    rating: 4.7,
+    players: "1-2",
+    releaseYear: 2023,
+    tags: ["tactical", "war", "turn-based"],
+  },
+];
+
+export function getGameById(id: string): Game | undefined {
+  return games.find((game) => game.id === id);
+}
+
+export function getGamesByCategory(category: string): Game[] {
+  if (category === "all") return games;
+  return games.filter((game) => game.category === category);
+}
+
+export function getFeaturedGames(): Game[] {
+  return games.filter((game) => game.featured);
+}
